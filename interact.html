@@ -23,10 +23,17 @@
     <div class="panel">
       <div class="panel-header">Interactive Plot</div>
       <div class="panel-body">
-        <!-- Replace this div with your Plotly chart div + script -->
-        <div class="plotly-placeholder">
-          [ Plotly interactive chart goes here ]
-        </div>
+        <span class="hover-hint">hover over diagram to inspect!</span>
+        <iframe src="plotly_chart.html"
+        width="100%"
+        height="420px"
+        style="border: none;">
+    </iframe>
+    <br>
+    <p>Something that we noted is that there is very high autocorrelation [fig 1], even with ideal acceptance rate. Although many of our coefficients saw good convergence, alpha’s plot did not reflect this
+      Most coefficients, particularly β_bio, β_year, β_bill, showed good mixing and convergence [fig 1]. Alpha’s lack of convergence reflects a limitation of random-walk Metropolis-Hastings in high-dimensional settings: with 66 parameters being updated (all 50 states, etc) jointly, the intercept moves very slowly. This suggests our uncertainty estimates for alpha are unreliable, though point predictions remain valid.
+      </p>
+
       </div>
     </div>
 
@@ -34,16 +41,9 @@
     <div class="panel">
       <div class="panel-header">Conclusions + Future Work</div>
       <div class="conclusions-body">
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-           incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,</p>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-           incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,</p>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-           incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,</p>
+        <p>There are several assumptions underlying our methods that we want to address as limitations to our approach. Collaborative filtering assumes that past behavior is predictive of future behavior and that senators who voted similarly in the past will continue to do so. This assumption is somewhat reasonable, but nonetheless imperfect. Because all senators are humans whose opinions are not set in stone, their positions shift over time due to changing constituency pressures, party realignment, or evolving personal views. Our model currently has no way to account for this temporal drift. For the Bayesian model, we assumed independence in variables which isn’t exactly true in application. For example, the state does have an influence on the party as Vermont representatives are more likely to be democrats than Texas representatives.</p>
 
-        <div class="img-placeholder" style="aspect-ratio: 16/9;">
-          [ Convergence plots: &alpha;, &beta;_bill, &beta;_bio, &beta;_year ]
-        </div>
+        <img class="img-default" src="images/acf.png" alt="CF heatmap" style="width: 100%;" />
       </div>
     </div>
 

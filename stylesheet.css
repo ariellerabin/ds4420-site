@@ -179,6 +179,15 @@
   .panel-body li {
     margin-left: 20px;
   }
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+    min-width: 0;
+  }
+  
+  .grid-2 > .panel {
+    min-width: 0;
+    overflow: hidden;
+  }
   
   /* ── Responsive ────────────────────────────────────────────── */
   @media (max-width: 900px) {
