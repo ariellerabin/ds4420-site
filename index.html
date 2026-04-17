@@ -24,14 +24,31 @@
       <div class="panel-header">Introduction + Data</div>
       <div class="panel-body">
         <h2>Introduction</h2>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-           incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,</p>
+        <p>
+          The problem that we aim to address with our final project is a better understanding of legislators' future votes on pending bills given their voting records and association with other legislators. Since the first U.S. congress, there have been 12,591 individuals who have served as a senator, representative, or both. Given the divisive state of politics today, we thought using past historical data, and comparing congressmen to each other, would be an interesting concept to predict votes on different bills (yay or nay). 
+          </p>
 
         <h2>Data</h2>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-           incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,</p>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-           incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,</p>
+        We derived our data from a variety of sources in order to get a comprehensive understanding of the viewpoints of each senator, using a combination of web scraping and downloading data from online sources. 
+
+       <br><br> <span style="font-weight: bold;">Bills voting record</span><br>
+        This includes four data points.<br>
+        <li>The senator’s ID</li>
+        <li>The bill’s ID</li>
+        <li>What each senator’s vote was on each bill</li>
+        <li>The number congress that this vote happened in</li>
+        <li>The bill description</li><br>
+
+        <br><span style="font-weight: bold;">Senator demographic information</span><br>
+        This includes basic information about each senator.
+        <li>Age</li>
+        <li>State</li>
+        <li>The number of terms that they have served in</li>
+        <li>NOMINATE ideology scores</li>
+        <li>GovTrack ideology scores</li>
+        <li>Party</li>
+        <li>Biography</li>
+
       </div>
     </div>
 
@@ -40,14 +57,25 @@
       <div class="panel-header">Collaborative Filtering</div>
       <div class="panel-body">
         <h2>Setup</h2>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-           incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,</p>
+        <p>The first method is a standard user-user collaborative filtering approach, which computes cosine similarity between senators' voting records and predicts votes as a weighted average of the k=10 most similar senators. The information used in this approach is each senator's binary voting record (Yea = 1, Nay = -1, abstain/missing = 0) across all bills, organized into a senator-bill matrix which forms a 326 × 700 senator-bill matrix with 68.3% sparsity. Senators with no recorded vote on a given bill are excluded from the neighbor pool for that prediction. This model is implemented manually using only NumPy and pandas.
+        </p>
 
         <div class="results-row">
           <h2>Results</h2>
+          <br>
+          <br>
+          <br>
           <span class="hover-hint">hover over graph to read analyses!</span>
+          <br>
+          <br>
+          <br>
+
         </div>
-        <div class="img-placeholder">[ Senator–Senator Cosine Similarity heatmap ]</div>
+        
+        <div class="img-hover-container">
+          <img class="img-default" src="images/CF_pic.png" alt="CF heatmap" />
+          <img class="img-hover" src="images/CF_hover.png" alt="CF heatmap analysis" />
+        </div>
       </div>
     </div>
 
@@ -56,14 +84,18 @@
       <div class="panel-header">Bayesian Model</div>
       <div class="panel-body">
         <h2>Setup</h2>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-           incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,</p>
+        <p>Approach 2: Bayesian ML
+          We implemented a Bayesian logistic regression approach in R. Since we are predicting how congressmen vote on a bill (yes/no) we chose a Bernoulli likelihood to match the binary output.  The information used includes the senator's party, state, birth year, DW-NOMINATE ideology scores (dimensions 1 and 2), an embedding of the bill text, and an embedding of the senator's biography, each embedding reduced to a single score using PCA.
+          </p>
 
         <div class="results-row">
           <h2>Results</h2>
           <span class="hover-hint">hover over graph to read analyses!</span>
         </div>
-        <div class="img-placeholder">[ Senator–Senator Cosine Similarity heatmap ]</div>
+        <div class="img-hover-container">
+          <img class="img-default" src="images/bayes_pic.png" alt="CF heatmap" />
+          <img class="img-hover" src="images/bayes_hover.png" alt="CF heatmap analysis" />
+        </div>
       </div>
     </div>
 
